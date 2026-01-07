@@ -1,0 +1,8 @@
+{
+    "requre":{
+        "monolog/monolog": "2.0.*"
+    },
+    "require": {
+        "evilfreelancer/routeros-api-php": "^1.6"
+    }
+}
