@@ -1,0 +1,186 @@
+/* =========================
+   LOGIN PAGE STYLE
+========================= */
+
+.login-content {
+  --background: var(--bg-main);
+}
+
+.login-wrapper {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}
+
+/* HEADER */
+.login-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.login-header h2 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 22px;
+}
+
+.login-header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+/* CARD */
+.login-card {
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  background: var(--card-bg);
+}
+
+/* INPUT */
+.input-item {
+  --background: transparent;
+  --border-color: var(--line);
+  --highlight-color-focused: var(--primary);
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+
+ion-input {
+  color: var(--text-main);
+}
+
+/* ROW FLEX IP + PORT */
+.row-flex {
+  display: flex;
+  gap: 10px;
+}
+
+.flex-2 {
+  flex: 2;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* =========================
+   LOGIN BUTTON FIX DARK/LIGHT
+========================= */
+
+.login-btn {
+  margin-top: 14px;
+
+  --border-radius: 14px;
+  font-weight: 600;
+  letter-spacing: .5px;
+
+  /* default (LIGHT MODE) */
+  --background: linear-gradient(135deg, #00c2ff, #2563eb);
+  --background-hover: linear-gradient(135deg, #00b2e6, #1d4ed8);
+  --background-activated: linear-gradient(135deg, #009fd6, #1e40af);
+
+  --color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 194, 255, 0.25);
+}
+
+/* DARK MODE OVERRIDE */
+@media (prefers-color-scheme: dark) {
+  .login-btn {
+
+    /* lebih soft di dark mode biar tidak terlalu “silau” */
+    --background: linear-gradient(135deg, #22d3ee, #3b82f6);
+    --background-hover: linear-gradient(135deg, #1fbfd6, #2563eb);
+    --background-activated: linear-gradient(135deg, #17a9bd, #1d4ed8);
+
+    --color: #ffffff;
+
+    box-shadow: 0 8px 25px rgba(34, 211, 238, 0.18);
+  }
+}
+
+/* OPTIONAL: ACTIVE STATE BIAR ADA FEEDBACK */
+.login-btn:active {
+  transform: scale(0.98);
+  transition: 0.1s ease;
+}
+
+/* DARK MODE EXTRA FIX */
+@media (prefers-color-scheme: dark) {
+  .login-card {
+    box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  }
+}
+
+.demo-card{
+
+  margin-bottom: 16px;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  background: linear-gradient(
+    135deg,
+    #1e293b,
+    #0f172a
+  );
+
+  color: white;
+
+  border-radius: 20px;
+}
+
+.demo-header{
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  margin-bottom:10px;
+}
+
+.demo-header h3{
+  margin:0;
+  font-size:18px;
+  font-weight:700;
+}
+
+.demo-text{
+
+  color:#cbd5e1;
+  margin-bottom:16px;
+}
+
+.demo-info{
+
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+
+  margin-bottom:16px;
+}
+
+.demo-row{
+
+  display:flex;
+  justify-content:space-between;
+
+  padding:10px;
+
+  border-radius:12px;
+
+  background:rgba(255,255,255,0.05);
+}
+
+.demo-btn{
+  --border-radius:14px;
+  font-weight:700;
+}

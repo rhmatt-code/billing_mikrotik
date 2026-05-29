@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title class="ion-text-center">Profile Hotspot</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <ion-grid class="background">
+    <ion-list>
+      <ion-input label="Quantity" [(ngModel)]="total" label-placement="floating" fill="outline" type="number"></ion-input>
+    </ion-list>
+    <br>
+    <ion-list>
+     <ion-input label="Name length" [(ngModel)]="prefix" label-placement="floating" fill="outline" placeholder="Enter text"></ion-input>
+    </ion-list>   
+    <br>
+    <ion-list>
+          <ion-select label="Profile" label-placement="floating" fill="outline" [(ngModel)]="profile">
+             <ion-select-option *ngFor="let p of profiles" [value]="p.name">{{ p.name }}</ion-select-option>
+
+          </ion-select>
+        </ion-list>
+  </ion-grid>
+  <ion-list>
+  <ion-item *ngFor="let v of results">
+    <ion-label>
+      <h2>{{ v.username }}</h2>
+      <p>{{ v.password }}</p>
+    </ion-label>
+  </ion-item>
+</ion-list>
+<div class="ion-padding" *ngIf="results.length > 0">
+
+  <ion-button expand="block"
+              color="success"
+              (click)="printVoucher()">
+
+    Print Voucher
+
+  </ion-button>
+
+</div>
+</ion-content>
+
+
+<ion-footer class="ion-text-center" style="margin-bottom: 20px;">
+    <ion-button color="medium" (click)="cancel()">Cancel</ion-button>
+    <ion-button color="medium" (click)="generateHotspot()">Generate</ion-button>
+</ion-footer>

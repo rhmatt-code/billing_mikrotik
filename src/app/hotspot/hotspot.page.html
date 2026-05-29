@@ -1,0 +1,189 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar class="top-toolbar">
+
+    <ion-title>
+        <div class="brand-text">
+          <span class="brand-aqua">Mikro</span>
+          <strong>Bill</strong>
+        </div>
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="logout()" class="logout-btn">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+
+
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">hotspot</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="fixed-top-section">
+  <ion-grid class="stats-grid">
+    <ion-row class="ion-text-center">
+      <ion-col>
+        <div class="stat-box">
+          <h3>{{ hotspot.length }}</h3>
+          <p>Total</p>
+        </div>
+      </ion-col>
+      <ion-col>
+        <div class="stat-box">
+          <h3>{{ activeCount }}</h3>
+          <p>Aktif</p>
+        </div>
+      </ion-col>
+      <ion-col>
+        <div class="stat-box">
+          <h3>{{ offlineCount }}</h3>
+          <p>Offline</p>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-searchbar
+    [(ngModel)]="searchText"
+    (ionInput)="applyFilter()"
+    placeholder="Cari username...">
+  </ion-searchbar>
+
+  <ion-segment [(ngModel)]="filterStatus" (ionChange)="applyFilter()">
+    <ion-segment-button value="all">Semua</ion-segment-button>
+    <ion-segment-button value="active">Aktif</ion-segment-button>
+    <ion-segment-button value="offline">Offline</ion-segment-button>
+  </ion-segment>
+
+  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+</div>
+
+<div class="scroll-container">
+  <ion-list>
+    <ion-item *ngFor="let s of filtered" (click)="openAction(s)" [button]="true">
+      <ion-icon
+        slot="start"
+        [name]="s.status === 'active' ? 'wifi' : 'wifi-outline'"
+        [color]="s.status === 'active' ? 'success' : 'medium'">
+      </ion-icon>
+      <ion-label>
+        <h2>{{ s.name }}</h2>
+        <p>{{ s.profile }}</p>
+        <p *ngIf="s.status === 'active'" style="color: var(--ion-color-success); font-size: 12px;">
+          IP: {{ s.ipAddress }} | Uptime: {{ s.uptime }}
+        </p>
+      </ion-label>
+      <ion-badge slot="end" [color]="s.status === 'active' ? 'success' : 'medium'">
+        {{ s.status === 'active' ? 'Online' : 'Offline' }}
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+
+  <div class="footer-spacer"></div>
+</div>
+
+<ion-modal [isOpen]="isMenuOpen" (didDismiss)="isMenuOpen = false">
+  <ng-template>
+    <div class="wrapper">
+      <ion-header class="flat">
+        <ion-toolbar>
+          <ion-title>Aksi: {{ selectedSecret?.name }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="isMenuOpen = false">Tutup</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <div class="ion-padding content-center">
+        <p>Pilih tindakan untuk user <b>{{ selectedSecret?.name }}</b></p>
+      </div>
+
+      <div class="footer-buttons">
+        <ion-button fill="outline" color="primary" (click)="openEditModal()">
+          Edit Profile
+        </ion-button>
+        
+        <ion-button fill="solid" color="danger" (click)="confirmDelete()">
+          Hapus
+        </ion-button>
+      </div>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<ion-modal [isOpen]="isEditOpen" (didDismiss)="isEditOpen = false">
+  <ng-template>
+    <ion-header class="flat">
+      <ion-toolbar>
+        <ion-title>Edit Profile Hotspot</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="isEditOpen = false">Batal</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <div class="ion-padding">
+      <ion-item lines="full">
+        <ion-label position="stacked">Nama User</ion-label>
+        <ion-input [(ngModel)]="name" [value]="name" readonly></ion-input>
+      </ion-item>
+
+      <ion-item lines="full">
+        <ion-label position="stacked">Pilih Profile Baru</ion-label>
+        <ion-select [(ngModel)]="profileNew" placeholder="Pilih Profile">
+          <ion-select-option *ngFor="let p of profile" [value]="p.name">
+            {{ p.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <div class="ion-padding-top">
+        <ion-button expand="block" (click)="EditHotspot()">Simpan Perubahan</ion-button>
+      </div>
+    </div>
+  </ng-template>
+</ion-modal>
+    
+</ion-content>
+
+<ion-footer class="footer-wrap ion-no-border">
+  <div class="modern-footer">
+    
+    <ion-grid class="action-grid">
+      <ion-row>
+        <ion-col size="6">
+          <ion-button expand="block" size="small" (click)="GenerateHotspot()">+ Hotspot</ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button expand="block" size="small" fill="outline" (click)="ProfileHotspot()">+ Profile</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <div class="nav-container">
+      <div class="nav-item" (click)="goHome()">
+        <ion-icon name="home"></ion-icon>
+        <span>Home</span>
+      </div>
+
+      <div class="nav-item " (click)="goPpoe()">
+        <ion-icon name="people-outline"></ion-icon>
+        <span>PPPoE</span>
+      </div>
+
+      <div class="nav-item active" (click)="goHotspot()">
+        <ion-icon name="wifi-outline"></ion-icon>
+        <span>Hotspot</span>
+      </div>
+    </div>
+
+  </div>
+</ion-footer>

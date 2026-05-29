@@ -1,0 +1,145 @@
+<ion-content [fullscreen]="true" class="login-content">
+
+  <div class="login-wrapper">
+
+    <!-- HEADER -->
+    <div class="login-header">
+
+      <img
+        src="../../../assets/img/logo.png"
+        class="logo"
+      />
+
+      <h2>MikroBill</h2>
+
+      <p>
+        Login to your router system
+      </p>
+
+    </div>
+
+    <!-- DEMO CARD -->
+    <!-- DEMO ACCOUNT CARD -->
+<ion-card class="login-card">
+
+  <ion-card-header>
+    <ion-card-title>
+      Demo Account
+    </ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+
+    <p>
+      Use this account to try MikroBill without real MikroTik router.
+    </p>
+
+    <p>
+      <b>IP:</b> 192.168.88.1
+    </p>
+
+    <p>
+      <b>Port:</b> 8728
+    </p>
+
+    <p>
+      <b>Username:</b> demo
+    </p>
+
+    <p>
+      <b>Password:</b> demo
+    </p>
+
+    <ion-button
+      class="login-btn"
+      expand="block"
+      color="primary"
+      (click)="fillDemo()">
+
+      Use Demo Account
+
+    </ion-button>
+
+  </ion-card-content>
+
+</ion-card>
+    <!-- LOGIN CARD -->
+    <ion-card class="login-card">
+
+      <ion-card-content>
+
+        <!-- IP + PORT -->
+        <div class="row-flex">
+
+          <ion-item class="input-item flex-2">
+
+            <ion-input
+              [(ngModel)]="ip"
+              label="IP Address"
+              labelPlacement="floating"
+              placeholder="192.168.1.1"
+              type="text">
+            </ion-input>
+
+          </ion-item>
+
+          <ion-item class="input-item flex-1">
+
+            <ion-input
+              [(ngModel)]="port"
+              label="Port"
+              labelPlacement="floating"
+              type="number">
+            </ion-input>
+
+          </ion-item>
+
+        </div>
+
+        <!-- USERNAME -->
+        <ion-item class="input-item">
+
+          <ion-input
+            [(ngModel)]="username"
+            label="Username"
+            labelPlacement="floating"
+            placeholder="Enter Username">
+          </ion-input>
+
+        </ion-item>
+
+        <!-- PASSWORD -->
+        <ion-item class="input-item">
+
+          <ion-input
+            [(ngModel)]="password"
+            label="Password"
+            labelPlacement="floating"
+            type="password"
+            placeholder="Enter Password">
+          </ion-input>
+
+        </ion-item>
+
+        <!-- LOGIN BUTTON -->
+        <ion-button
+          expand="block"
+          class="login-btn"
+          (click)="login()">
+
+          <ion-icon
+            slot="start"
+            name="log-in-outline">
+          </ion-icon>
+
+          Login
+
+        </ion-button>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+</ion-content>

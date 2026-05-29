@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title class="ion-text-center">Profile Hotspot</ion-title>
+    <ion-buttons slot="end">
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <ion-grid class="background">
+    <ion-list>
+      <ion-input label="Nama Profile" [(ngModel)]="name" label-placement="floating" fill="outline" placeholder="Isi Nama Profile"></ion-input>
+    </ion-list>
+    <ion-list>
+     <ion-input label="Durasi" [(ngModel)]="duration" label-placement="floating" fill="outline" placeholder="Durasi (30m / 1h / 1d)"></ion-input>
+     <ion-note class="ion-padding-start">
+      Format: m=menit, h=jam, d=hari
+      </ion-note>
+    </ion-list>
+    <ion-list>
+     <ion-input label="Rate Limit" [(ngModel)]="rate" label-placement="floating" fill="outline" placeholder="Rate Limit (2M/2M)"></ion-input>
+    </ion-list>
+    
+  </ion-grid>
+</ion-content>
+
+<ion-footer class="ion-text-center" style="margin-bottom: 20px;">
+    <ion-button color="medium" (click)="cancel()">Cancel</ion-button>
+    <ion-button color="medium" (click)="saveProfile()">Save</ion-button>
+</ion-footer>

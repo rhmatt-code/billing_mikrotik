@@ -1,0 +1,7 @@
+{
+  "name": "MikroBill",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

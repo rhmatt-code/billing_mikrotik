@@ -1,0 +1,18 @@
+// For information on how to create your own theme, please refer to:
+// https://ionicframework.com/docs/theming/
+
+:root {
+  --card-bg: #ffffff;    /* Putih solid di mode terang */
+  --line: #e0e0e0;       /* Garis pemisah terang */
+  --text-soft: #757575;
+  --primary: #3880ff;    /* Sesuaikan dengan warna brand Anda */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card-bg: #1e1e1e;  /* Abu gelap solid di mode gelap */
+    --line: #333333;     /* Garis pemisah gelap */
+    --text-soft: #a0a0a0;
+    --primary: #42d3ff;
+  }
+}

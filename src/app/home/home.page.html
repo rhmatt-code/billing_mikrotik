@@ -1,0 +1,161 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar class="top-toolbar">
+
+    <ion-title>
+        <div class="brand-text">
+          <span class="brand-aqua">Mikro</span>
+          <strong>Bill</strong>
+        </div>
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="logout()" class="logout-btn">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" class="dashboard-content">
+
+  <div class="dashboard-wrapper">
+
+    <!-- HERO -->
+    <div class="hero-box">
+      <div>
+        <p class="hero-label">Router Status</p>
+        <h2>{{identity}}</h2>
+        <span>{{model}} • {{version}}</span>
+      </div>
+
+      <div class="hero-icon">
+        <ion-icon name="wifi-outline"></ion-icon>
+      </div>
+    </div>
+
+    <!-- SYSTEM INFO -->
+    <ion-card class="modern-card">
+      <ion-card-header>
+        <ion-card-title>System Information</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="info-row">
+          <span>Uptime</span>
+          <strong>{{uptime}}</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Identity</span>
+          <strong>{{identity}}</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Model</span>
+          <strong>{{model}}</strong>
+        </div>
+
+        <div class="info-row">
+          <span>RouterOS</span>
+          <strong>{{version}}</strong>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+
+    <!-- STATS -->
+    <div class="stats-grid">
+
+      <div class="stat-box">
+        <h3>{{cpu}}%</h3>
+        <p>CPU</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>{{ram}}%</h3>
+        <p>RAM</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>{{disk}}%</h3>
+        <p>DISK</p>
+      </div>
+
+    </div>
+
+
+    <!-- LOGS -->
+    <ion-card class="modern-card logs-card">
+
+      <ion-card-header>
+        <div class="logs-header">
+
+          <div>
+            <ion-card-title>Recent Logs</ion-card-title>
+            <p class="logs-subtitle">Aktivitas terbaru router</p>
+          </div>
+
+        </div>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="logs-list">
+
+          <div class="log-item" *ngFor="let log of logs">
+
+            <div class="log-dot"></div>
+
+            <div class="log-content">
+
+              <div class="log-top">
+                <span class="log-topic">{{ log.topics }}</span>
+                <span class="log-time">{{ log.time }}</span>
+              </div>
+
+              <div class="log-message">
+                {{ log.message }}
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+</ion-content>
+
+
+<!-- FOOTER SAFE -->
+<ion-footer class="footer-wrap ion-no-border">
+
+  <div class="modern-footer">
+
+    <div class="nav-item active">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Home</span>
+    </div>
+
+    <div class="nav-item" (click)="goPpoe()">
+      <ion-icon name="people-outline"></ion-icon>
+      <span>PPPoE</span>
+    </div>
+
+    <div class="nav-item" (click)="goHotspot()">
+      <ion-icon name="wifi-outline"></ion-icon>
+      <span>Hotspot</span>
+    </div>
+
+  </div>
+
+</ion-footer>

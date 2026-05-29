@@ -1,0 +1,35 @@
+<div class="sheet">
+
+  <div class="voucher"
+       *ngFor="let v of vouchers">
+
+    <div class="title">
+      WIFI HOTSPOT
+    </div>
+
+    <div class="line"></div>
+
+    <div class="row">
+      Username :
+      <b>{{v.username}}</b>
+    </div>
+
+    <div class="row">
+      Password :
+      <b>{{v.password}}</b>
+    </div>
+
+    <div class="row">
+      Profile :
+      <b>{{v.profile}}</b>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="footer">
+      Terima Kasih
+    </div>
+
+  </div>
+
+</div>
